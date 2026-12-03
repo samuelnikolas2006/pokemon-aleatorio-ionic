@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component } from '@angular/core';
 
 import { Pokemon } from '../models/pokemon';
 import { PokemonService } from '../services/pokemon.service';
@@ -28,7 +28,10 @@ export class Tab1Page {
   /** Mensagem amigável de erro (vazia quando não há erro). */
   erro = '';
 
-  constructor(private readonly pokemonService: PokemonService) {}
+  constructor(
+    private readonly pokemonService: PokemonService,
+    private readonly cdr: ChangeDetectorRef
+  ) {}
 
   /**
    * Sorteia um ID entre 1 e 100, consulta a PokéAPI e atualiza a tela.
@@ -44,10 +47,13 @@ export class Tab1Page {
         // A API retorna o peso em hectogramas: dividir por 10 para obter kg.
         this.pesoKg = pokemon.weight / 10;
         this.carregando = false;
+        // Garante a atualização da tela quando a resposta chega da API.
+        this.cdr.markForCheck();
       },
       error: (erro: Error) => {
         this.erro = erro.message;
         this.carregando = false;
+        this.cdr.markForCheck();
       },
     });
   }
