@@ -10,6 +10,10 @@ O app consulta a [PokéAPI](https://pokeapi.co/) e mostra um Pokémon sorteado a
   <img src="docs/tela1-erro.png" width="260" alt="Mensagem de erro amigável">
 </p>
 
+## Demonstração online
+
+A versão web pode ser testada em: **https://samuelnikolas2006.github.io/pokemon-aleatorio-ionic/**
+
 ## Funcionalidades
 
 | Tela | Botão | Comportamento |
