@@ -1,2 +1,41 @@
-// For information on how to create your own theme, please refer to:
-// https://ionicframework.com/docs/theming/
+// Tema da aplicação Pokémon Aleatório.
+// Paleta inspirada nas cores clássicas dos jogos (vermelho, amarelo e azul).
+// Documentação: https://ionicframework.com/docs/theming/
+
+:root {
+  /** Cor principal: vermelho Pokébola */
+  --ion-color-primary: #e3350d;
+  --ion-color-primary-rgb: 227, 53, 13;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #c82f0b;
+  --ion-color-primary-tint: #e64925;
+
+  /** Cor secundária: amarelo Pikachu */
+  --ion-color-secondary: #f5c518;
+  --ion-color-secondary-rgb: 245, 197, 24;
+  --ion-color-secondary-contrast: #1c1c1c;
+  --ion-color-secondary-contrast-rgb: 28, 28, 28;
+  --ion-color-secondary-shade: #d8ad15;
+  --ion-color-secondary-tint: #f6cb2f;
+
+  /** Cor terciária: azul Pokébola */
+  --ion-color-tertiary: #2a75bb;
+  --ion-color-tertiary-rgb: 42, 117, 187;
+  --ion-color-tertiary-contrast: #ffffff;
+  --ion-color-tertiary-contrast-rgb: 255, 255, 255;
+  --ion-color-tertiary-shade: #2567a5;
+  --ion-color-tertiary-tint: #3f83c2;
+
+  /** Tipografia e fundo padrão */
+  --ion-font-family: 'Roboto', 'Helvetica Neue', 'Segoe UI', sans-serif;
+  --ion-background-color: #f4f5f8;
+  --ion-background-color-rgb: 244, 245, 248;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ion-background-color: #121212;
+    --ion-background-color-rgb: 18, 18, 18;
+  }
+}
