@@ -1,17 +1,80 @@
 <ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Tab 2
-    </ion-title>
+  <ion-toolbar color="tertiary">
+    <ion-title>Tela 2 · Outro Pokémon</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 2</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content [fullscreen]="true" class="tela">
+  <div class="conteudo">
+    <div class="intro">
+      <div class="poke-logo" aria-hidden="true">
+        <span class="poke-logo__botao"></span>
+      </div>
+      <h1>Mais um Pokémon!</h1>
+      <p>
+        Cada toque sorteia um novo número de 1 a 100. Esta tela faz sua própria consulta,
+        independente da Tela 1.
+      </p>
+    </div>
 
-  <app-explore-container name="Tab 2 page"></app-explore-container>
+    <ion-button
+      expand="block"
+      size="large"
+      color="tertiary"
+      class="botao-buscar"
+      (click)="buscarOutroPokemon()"
+      [disabled]="carregando"
+    >
+      <ion-icon slot="start" name="shuffle-outline"></ion-icon>
+      Buscar Outro Pokémon
+    </ion-button>
+
+    <!-- Estado de carregamento -->
+    <div class="estado" *ngIf="carregando">
+      <ion-spinner name="crescent" color="tertiary"></ion-spinner>
+      <p>Carregando Pokémon...</p>
+    </div>
+
+    <!-- Estado de erro -->
+    <ion-card class="cartao-erro" *ngIf="erro && !carregando">
+      <ion-card-content>
+        <ion-icon name="cloud-offline-outline"></ion-icon>
+        <p>{{ erro }}</p>
+        <ion-button fill="outline" color="danger" size="small" (click)="buscarOutroPokemon()">
+          <ion-icon slot="start" name="refresh-outline"></ion-icon>
+          Tentar novamente
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Resultado da consulta -->
+    <ion-card class="cartao-resultado" *ngIf="pokemon && !carregando">
+      <div class="destaque">
+        <span class="id-sorteado">ID sorteado: {{ pokemon.id }}</span>
+        <ion-img
+          class="sprite"
+          [src]="imagemPokemon"
+          [alt]="'Imagem do Pokémon ' + nomePokemon"
+        ></ion-img>
+      </div>
+
+      <ion-card-header>
+        <ion-card-title>{{ nomePokemon }}</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+        <div class="peso">
+          <ion-icon name="barbell-outline"></ion-icon>
+          <span class="rotulo">Peso</span>
+          <span class="valor">{{ pesoKg | number: '1.1-1' }} kg</span>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Estado inicial (nenhuma busca realizada) -->
+    <div class="estado vazio" *ngIf="!pokemon && !carregando && !erro">
+      <ion-icon name="help-circle-outline"></ion-icon>
+      <p>Nenhum Pokémon carregado ainda. Toque em “Buscar Outro Pokémon”.</p>
+    </div>
+  </div>
 </ion-content>
